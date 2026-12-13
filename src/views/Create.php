@@ -25,6 +25,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="manifest" href="/App/manifest.webmanifest">
     <title>Cadastrar fornecimento</title>
     <link rel="stylesheet" href="/App/src/styles/app.css">
 </head>
@@ -65,5 +67,13 @@
             </div>
         </form>
     </main>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/App/sw.js")
+                    .catch((error) => console.error("Falha ao registrar o service worker:", error));
+            });
+        }
+    </script>
 </body>
 </html>

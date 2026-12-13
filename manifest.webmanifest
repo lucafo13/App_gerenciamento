@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "Roça",
+  "short_name": "Roça",
+  "description": "Gerenciamento de fornecimentos da Roça.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1d4ed8"
+}
