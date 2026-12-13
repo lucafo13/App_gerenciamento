@@ -24,7 +24,23 @@ jobs:
       - name: Install dependencies
         run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
-      - name: Deploy via FTP
+      - name: Generate production .env
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+        run: |
+          mkdir -p .deploy-env
+          python3 - <<'PY'
+          import json, os
+          keys = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASS"]
+          with open(".deploy-env/.env", "w") as f:
+              for key in keys:
+                  f.write(f"{key}={json.dumps(os.environ[key])}\n")
+          PY
+
+      - name: Deploy application to htdocs
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -39,3 +55,16 @@ jobs:
             **/.github/**
             **/node_modules/**
             **/.env
+            **/.deploy-env/**
+
+      - name: Deploy private environment file
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./.deploy-env/
+          server-dir: /
+          state-name: .ftp-deploy-sync-state-env.json
