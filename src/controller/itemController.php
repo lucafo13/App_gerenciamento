@@ -1,0 +1,55 @@
+<?php
+
+namespace App\controller;
+require __DIR__ . "/../../vendor/autoload.php";
+use PDO;
+use App\repository\itemRepository;
+
+use Throwable;
+
+class itemController
+{
+    private itemRepository $repository;
+
+    public function __construct()
+    {
+        $this->repository = new itemRepository();
+    }
+
+    public function index()
+    {
+        return $this->repository->All();
+    }
+    public function store()
+    {
+
+        if ($_SERVER["REQUEST_METHOD"] === "POST") {
+            $destino    = trim($_POST["destino"] ?? "");
+            $precoRaw   = trim($_POST["preco"] ?? "");
+            $qntRaw     = trim($_POST["qnt"] ?? "");
+            $dataVenda  = trim($_POST["data"] ?? "");
+            $tipo       = trim($_POST["tipo"] ?? "");
+
+            if (empty($destino) || empty($precoRaw) || empty($qntRaw) || empty($dataVenda) || empty($tipo)) {
+                return "Erro: Todos os campos são obrigatórios.";
+            }
+            $ppc = (float) str_replace(',','.', $precoRaw);
+            $qnt = (int) $qntRaw;
+
+            $columns = [
+                'destino' => $destino,
+                'ppc' => $ppc,
+                'qnt' => $qnt,
+                'tipo' => $tipo,
+                'data_venda' => $dataVenda
+
+            ];
+            try {
+
+                return $this->repository->Create($columns);
+            } catch (\Throwable $th) {
+                return "Error: {$th->getMessage()}";
+            }
+        }
+    }
+}
