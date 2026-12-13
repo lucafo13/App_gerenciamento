@@ -15,6 +15,8 @@
 
         public function __construct()
         {
+            $dotenv = Dotenv::createImmutable(__DIR__ . "/../../");
+            $dotenv->load();
             $this->host = $_ENV["DB_HOST"];
             $this->db = $_ENV["DB_NAME"];
             $this->username = $_ENV["DB_USER"];

@@ -21,46 +21,49 @@
 
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cadastrar fornecimento</title>
+    <link rel="stylesheet" href="/App/src/styles/app.css">
 </head>
-<body>
-    <h1>Teste</h1>
-    <br>
-    <form action="" method="POST">
-    <div>
-        <label for="destino">Destino:</label>
-        <input type="text" id="destino" name="destino" required>
-    </div>
+<body class="min-h-screen bg-neutral-secondary-soft text-body antialiased">
+    <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+        <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <h1 class="text-3xl font-semibold tracking-tight text-heading">Cadastrar fornecimento</h1>
+            <a href="../../index.php" class="inline-flex items-center justify-center rounded-lg border border-default-medium bg-neutral-primary-soft px-5 py-2.5 text-sm font-medium text-heading transition-colors hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-blue-100">
+                Ver cadastros
+            </a>
+        </header>
 
-    <div>
-        <label for="preco">Preço:</label>
-        <input type="text" id="preco" name="preco" required>
-    </div>
-
-    <div>
-        <label for="qnt">Quantidade:</label>
-        <input type="number" id="qnt" name="qnt" required>
-    </div>
-
-    <div>
-        <label for="tipo">Tipo:</label>
-        <input type="text" id="tipo" name="tipo" required>
-    </div>
-
-    <div>
-        <label for="data">Data:</label>
-        <input type="date" id="data" name="data" required>
-    </div>
-
-    <button type="submit">Salvar</button>
-</form>
-<br>
-<a href="../../index.php">
-    <button>ver cadastros</button>
-</a>
+        <form class="grid grid-cols-1 gap-5 rounded-base border border-default bg-neutral-primary-soft p-5 shadow-sm sm:grid-cols-2 sm:p-8" method="POST" action="">
+            <div>
+                <label for="destino" class="mb-2 block text-sm font-medium text-heading">Destino</label>
+                <input type="text" id="destino" name="destino" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="Destino.." required>
+            </div>
+            <div>
+                <label for="preco_por_caixa" class="mb-2 block text-sm font-medium text-heading">Preço por caixa</label>
+                <input type="number" id="preco_por_caixa" name="preco" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="R$" required>
+            </div>
+            <div>
+                <label for="qnt" class="mb-2 block text-sm font-medium text-heading">Quantidade</label>
+                <input type="number" id="qnt" name="qnt" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="Quantidade..." required>
+            </div>
+            <div>
+                <label for="tipo" class="mb-2 block text-sm font-medium text-heading">Tipo</label>
+                <input type="number" id="tipo" name="tipo" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="ex: AAA" required>
+            </div>
+            <div>
+                <label for="data" class="mb-2 block text-sm font-medium text-heading">Data</label>
+                <input type="date" id="data" name="data" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading focus:border-blue-500 focus:ring-2 focus:ring-blue-200" required>
+            </div>
+            <div class="flex items-end sm:justify-end">
+                <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 sm:w-auto">
+                    Salvar
+                </button>
+            </div>
+        </form>
+    </main>
 </body>
 </html>
