@@ -17,7 +17,8 @@ $index = $controller->index();
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Roça">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" href="src/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="src/assets/icons/icon-192.png">
     <link rel="stylesheet" href="src/styles/app.css">
     <title>Fornecimentos</title>
 </head>
