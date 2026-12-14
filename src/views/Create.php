@@ -32,7 +32,7 @@
     <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
     <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
     <title>Cadastrar fornecimento</title>
-    <link rel="stylesheet" href="src/styles/app.css">
+    <link rel="stylesheet" href="../styles/app.css">
 </head>
 <body class="min-h-screen bg-neutral-secondary-soft text-body antialiased">
     <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
@@ -74,7 +74,7 @@
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("src/js/sw.js")
+                navigator.serviceWorker.register("../../sw.js")
                     .catch((error) => console.error("Falha ao registrar o service worker:", error));
             });
         }
