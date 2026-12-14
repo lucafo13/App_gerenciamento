@@ -72,7 +72,6 @@ $index = $controller->index();
             </div>
         <?php endif ?>
     </main>
-    <script src="node_modules/flowbite/dist/flowbite.min.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
