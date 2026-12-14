@@ -29,8 +29,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Roça">
     <link rel="manifest" href="../../manifest.webmanifest">
-    <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
-    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/novoicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/novoicon-180.png">
     <title>Cadastrar fornecimento</title>
     <link rel="stylesheet" href="../styles/app.css?v=mobile-compact-2">
 </head>

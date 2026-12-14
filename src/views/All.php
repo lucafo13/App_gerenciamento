@@ -43,17 +43,15 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Roça">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" type="image/png" href="src/assets/icons/icon-192.png">
-    <link rel="apple-touch-icon" href="src/assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="src/assets/icons/novoicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="src/assets/icons/novoicon-180.png">
     <link rel="stylesheet" href="src/styles/app.css?v=pagination-1">
   
     <title>Fornecimentos</title>
 </head>
 
 <body class="min-h-screen bg-neutral-secondary-soft text-body antialiased">
-    <audio autoplay hidden>
-        <source src="src/assets/kidding.mp3" type="audio/mpeg">
-    </audio>
+  
     <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <h1 class="text-3xl font-semibold tracking-tight text-heading">Fornecimentos</h1>
