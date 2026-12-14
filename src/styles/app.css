@@ -2337,6 +2337,9 @@
   .focus-visible\:outline-offset-2:focus-visible {
     outline-offset: 2px;
   }
+  .focus-visible\:outline-blue-600:focus-visible {
+    outline-color: var(--color-blue-600);
+  }
   .focus-visible\:outline-red-600:focus-visible {
     outline-color: var(--color-red-600);
   }

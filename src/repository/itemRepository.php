@@ -28,14 +28,15 @@ class itemRepository{
 
     public function Create(array $columns){
         try{
-            $stmt = $this->pdo->prepare('INSERT INTO '.self::TABELA.' (destino, ppc,qnt,tipo,data_venda) VALUES
-            (:destino, :ppc, :qnt, :tipo, :data_venda)');
+            $stmt = $this->pdo->prepare('INSERT INTO '.self::TABELA.' (destino, ppc,qnt,tipo,data_venda,pf) VALUES
+            (:destino, :ppc, :qnt, :tipo, :data_venda, :pf)');
             $res = $stmt->execute([
                 'destino' => $columns['destino'],
                 'ppc' => $columns['ppc'],
                 'qnt' => $columns['qnt'],
                 'tipo' =>$columns['tipo'],
-                'data_venda' => $columns['data_venda']
+                'data_venda' => $columns['data_venda'],
+                'pf' => $columns["qnt"] * $columns["ppc"]
             ]);
 
             return $res ? (int) $this->pdo->lastInsertId() : false;
@@ -77,7 +78,7 @@ class itemRepository{
 
     public function UpdateFinalPrice(int $id, float $finalPrice){
         try {
-            $stmt = $this->pdo->prepare("UPDATE ".self::TABELA." SET preco_final = :finalPrice WHERE id = :id");
+            $stmt = $this->pdo->prepare("UPDATE ".self::TABELA." SET pf = :finalPrice WHERE id = :id");
             $stmt->execute(["finalPrice" => $finalPrice, "id" => $id]);
             return $stmt->rowCount() > 0;
         } catch (\PDOException $th) {

@@ -81,5 +81,21 @@ class itemController
             $this->repository->DeleteById($id);
         }
     }
+    public function UpdatePFbyId(){
+        if($_SERVER["REQUEST_METHOD"] !== "POST"){
+            return [];
+        }
+        if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id_upt"]) && isset($_POST["pf_upt"])){
+            $id = (int) $_POST["id_upt"];
+            $pfRaw = str_replace(',', '.', trim((string) $_POST["pf_upt"]));
+            $pf = is_numeric($pfRaw) ? (float) $pfRaw : null;
+
+            if ($id < 1 || $pf === null || $pf < 0) {
+                return false;
+            }
+
+            return $this->repository->UpdateFinalPrice($id, $pf);
+        }
+    }
 
 }

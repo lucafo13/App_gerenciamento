@@ -50,7 +50,7 @@
             </div>
             <div>
                 <label for="preco_por_caixa" class="mb-2 block text-sm font-medium text-heading">Preço por caixa</label>
-                <input type="number" id="preco_por_caixa" name="preco" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="R$" required>
+                <input type="number" id="preco_por_caixa" name="preco" min="0" step="0.01" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="R$" required>
             </div>
             <div>
                 <label for="qnt" class="mb-2 block text-sm font-medium text-heading">Quantidade</label>
