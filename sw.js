@@ -1,10 +1,9 @@
-const CACHE_NAME = "roca-shell-v10";
+const CACHE_NAME = "roca-shell-v11";
 const APP_BASE = new URL("./", self.location.href);
 const OFFLINE_URL = new URL("offline.html", APP_BASE).href;
 const PRECACHE_URLS = [
     OFFLINE_URL,
     new URL("manifest.webmanifest", APP_BASE).href,
-    new URL("src/assets/icons/novoicon-180.png", APP_BASE).href,
     new URL("src/assets/icons/novoicon-192.png", APP_BASE).href,
     new URL("src/assets/icons/novoicon-512.png", APP_BASE).href,
     new URL("src/styles/app.css?v=pagination-1", APP_BASE).href,

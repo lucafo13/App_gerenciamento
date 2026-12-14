@@ -44,7 +44,7 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
     <meta name="apple-mobile-web-app-title" content="Roça">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="src/assets/icons/novoicon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="src/assets/icons/novoicon-180.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="src/assets/icons/novoicon-192.png">
     <link rel="stylesheet" href="src/styles/app.css?v=pagination-1">
   
     <title>Fornecimentos</title>
