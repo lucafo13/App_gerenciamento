@@ -69,7 +69,17 @@ class itemRepository{
         try {
             $stmt = $this->pdo->prepare("DELETE FROM ".self::TABELA." WHERE id = :id");
             $stmt->execute(["id" => $id]);
-            
+            return $stmt->rowCount() > 0;
+        } catch (\PDOException $th) {
+            throw $th;
+        }
+    }
+
+    public function UpdateFinalPrice(int $id, float $finalPrice){
+        try {
+            $stmt = $this->pdo->prepare("UPDATE ".self::TABELA." SET preco_final = :finalPrice WHERE id = :id");
+            $stmt->execute(["finalPrice" => $finalPrice, "id" => $id]);
+            return $stmt->rowCount() > 0;
         } catch (\PDOException $th) {
             throw $th;
         }

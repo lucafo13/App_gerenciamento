@@ -5,7 +5,12 @@ namespace App\views;
 use App\controller\itemController;
 
 $controller = new itemController();
-$index = $controller->index();
+if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["data_f"]) && !empty($_GET["data_f"])){
+    $index = $controller->findByDate();
+    
+} else {
+    $index = $controller->index();
+}
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $pageAfterDelete = filter_var($_GET["page"] ?? 1, FILTER_VALIDATE_INT);
     if ($pageAfterDelete === false || $pageAfterDelete < 1) {
@@ -46,19 +51,28 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
     <link rel="icon" type="image/png" sizes="192x192" href="src/assets/icons/novoicon-192.png">
     <link rel="apple-touch-icon" sizes="192x192" href="src/assets/icons/novoicon-192.png">
     <link rel="stylesheet" href="src/styles/app.css?v=pagination-1">
-  
+
     <title>Fornecimentos</title>
 </head>
 
 <body class="min-h-screen bg-neutral-secondary-soft text-body antialiased">
-  
+
     <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <h1 class="text-3xl font-semibold tracking-tight text-heading">Fornecimentos</h1>
-            <a href="src/views/Create.php" class="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300">
-                Cadastrar
-            </a>
-           
+            <div class="flex gap-2 items-center">
+                <button data-modal-target="authentication-modal" data-modal-toggle="authentication-modal" type="button" class="hover:scale-115 cursor-pointer duration-250 transition-transform  rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300">
+
+                    <svg  class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M18.796 4H5.204a1 1 0 0 0-.753 1.659l5.302 6.058a1 1 0 0 1 .247.659v4.874a.5.5 0 0 0 .2.4l3 2.25a.5.5 0 0 0 .8-.4v-7.124a1 1 0 0 1 .247-.659l5.302-6.059c.566-.646.106-1.658-.753-1.658Z" />
+                    </svg>
+                </button>
+
+                <a href="src/views/Create.php" class="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                    Cadastrar
+                </a>
+            </div>
+
         </header>
 
 
@@ -94,13 +108,13 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
                                     <?= date('d/m/Y', strtotime($forn['data_venda'])) ?>
                                 </td>
                                 <td data-label="Ação" class="whitespace-nowrap px-4 py-4 text-center sm:px-6">
-                                <button type="button" data-delete-id="<?= (int) $forn["id"] ?>" data-modal-target="popup-modal" data-modal-toggle="popup-modal" class="inline-flex cursor-pointer items-center justify-center p-2 text-red-600 transition-transform duration-200 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
-                                    <svg class="h-6 w-6" style="color: #dc2626;" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
-                                            </svg>
-                                    <span class="sr-only">Excluir fornecimento</span>
-                                </button>    
-                             
+                                    <button type="button" data-delete-id="<?= (int) $forn["id"] ?>" data-modal-target="popup-modal" data-modal-toggle="popup-modal" class="inline-flex cursor-pointer items-center justify-center p-2 text-red-600 transition-transform duration-200 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+                                        <svg class="h-6 w-6" style="color: #dc2626;" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                        </svg>
+                                        <span class="sr-only">Excluir fornecimento</span>
+                                    </button>
+
                                 </td>
                             </tr>
                         <?php endforeach ?>
@@ -114,8 +128,8 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
                 <?php if ($totalPages > 1): ?>
                     <div class="flex items-center gap-3">
                         <a href="<?= htmlspecialchars($previousPageUrl, ENT_QUOTES, 'UTF-8') ?>"
-                           class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-default bg-neutral-primary-soft text-heading transition-colors hover:bg-neutral-secondary-soft <?= $currentPage === 1 ? 'pointer-events-none opacity-40' : '' ?>"
-                           <?= $currentPage === 1 ? 'aria-disabled="true" tabindex="-1"' : '' ?>>
+                            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-default bg-neutral-primary-soft text-heading transition-colors hover:bg-neutral-secondary-soft <?= $currentPage === 1 ? 'pointer-events-none opacity-40' : '' ?>"
+                            <?= $currentPage === 1 ? 'aria-disabled="true" tabindex="-1"' : '' ?>>
                             <svg class="h-5 w-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7" />
                             </svg>
@@ -123,8 +137,8 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
                         </a>
                         <span class="text-sm font-medium text-heading">Página <?= $currentPage ?> de <?= $totalPages ?></span>
                         <a href="<?= htmlspecialchars($nextPageUrl, ENT_QUOTES, 'UTF-8') ?>"
-                           class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-default bg-neutral-primary-soft text-heading transition-colors hover:bg-neutral-secondary-soft <?= $currentPage === $totalPages ? 'pointer-events-none opacity-40' : '' ?>"
-                           <?= $currentPage === $totalPages ? 'aria-disabled="true" tabindex="-1"' : '' ?>>
+                            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-default bg-neutral-primary-soft text-heading transition-colors hover:bg-neutral-secondary-soft <?= $currentPage === $totalPages ? 'pointer-events-none opacity-40' : '' ?>"
+                            <?= $currentPage === $totalPages ? 'aria-disabled="true" tabindex="-1"' : '' ?>>
                             <svg class="h-5 w-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7" />
                             </svg>
@@ -138,31 +152,35 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
                 <p class="text-base font-medium text-heading">Nenhum fornecimento ainda</p>
             </div>
         <?php endif ?>
-<div id="popup-modal" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
-    <div class="relative p-4 w-full max-w-md max-h-full">
-        <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
-                <button type="button" class="absolute top-3 end-2.5 text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center" data-modal-hide="popup-modal">
-                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
-                    <span class="sr-only">Close modal</span>
-                </button>
-            <div class="p-4 md:p-5 text-center">
-                <svg class="mx-auto mb-4 text-fg-disabled w-12 h-12" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-                <h3 class="mb-6 text-body">Tem certeza que quer excluir este fornecimento?</h3>
-                <div class="flex items-center space-x-4 justify-center">
-                       <form action="<?= htmlspecialchars($deletePageUrl, ENT_QUOTES, 'UTF-8') ?>" method="post" class="inline-flex">
-                                        <input type="hidden" id="delete-record-id" name="id_del" value="">
-                                            
-                                            <button data-modal-hide="popup-modal" type="submit" class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center">
-                                                Sim, excluir
-                                            </button>
-                                    </form>
+        <div id="popup-modal" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+            <div class="relative p-4 w-full max-w-md max-h-full">
+                <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+                    <button type="button" class="absolute top-3 end-2.5 text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center" data-modal-hide="popup-modal">
+                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6" />
+                        </svg>
+                        <span class="sr-only">Close modal</span>
+                    </button>
+                    <div class="p-4 md:p-5 text-center">
+                        <svg class="mx-auto mb-4 text-fg-disabled w-12 h-12" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        <h3 class="mb-6 text-body">Tem certeza que quer excluir este fornecimento?</h3>
+                        <div class="flex items-center space-x-4 justify-center">
+                            <form action="<?= htmlspecialchars($deletePageUrl, ENT_QUOTES, 'UTF-8') ?>" method="post" class="inline-flex">
+                                <input type="hidden" id="delete-record-id" name="id_del" value="">
 
-                    <button data-modal-hide="popup-modal" type="button" class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Não, cancelar.</button>
+                                <button data-modal-hide="popup-modal" type="submit" class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center">
+                                    Sim, excluir
+                                </button>
+                            </form>
+
+                            <button data-modal-hide="popup-modal" type="button" class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Não, cancelar.</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
 
 
     </main>
@@ -179,8 +197,47 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
                     .catch((error) => console.error("Falha ao registrar o service worker:", error));
             });
         }
+        
     </script>
-      <script src="https://cdn.jsdelivr.net/npm/flowbite@latest/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@latest/dist/flowbite.min.js"></script>
+    
+
+
+<!-- Main modal -->
+<div id="authentication-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 w-full max-w-md max-h-full">
+        <!-- Modal content -->
+        <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+            <!-- Modal header -->
+            <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                <h3 class="text-lg font-medium text-heading">
+                    Filtre os fornecimentos pela data.
+                </h3>
+                <button type="button" class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center" data-modal-hide="authentication-modal">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
+                    <span class="sr-only">Close modal</span>
+                </button>
+            </div>
+            <br>
+            <!-- Modal body -->
+            <form action="#" method="get" class="pt-4 md:pt-6">
+                <div class="mb-4">
+                    <label for="email" class="block mb-2.5 text-lg font-medium text-heading">Insira a data </label>
+                    
+                    <input type="date" id="data_f"  name="data_f" value="<?= $_GET["data_f"] ?? '' ?>" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"  required />
+                </div>
+                <br>
+                <div class="flex items-center gap-2">
+
+                    <button type="submit" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none w-full mb-3 cursor-pointer">Filtre agora.</button>
+                    <a href="<?= htmlspecialchars($_SERVER["PHP_SELF"]) ?>" class="text-center text-white bg-red-600 box-border border border-transparent  focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none w-full mb-3 cursor-pointer">Reiniciar filtros</a>
+                </div>
+                <br>
+            </form>
+        </div>
+    </div>
+</div> 
+
 </body>
 
 </html>
