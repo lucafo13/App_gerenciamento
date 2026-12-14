@@ -14,8 +14,11 @@ $index = $controller->index();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1d4ed8">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="stylesheet" href="/src/styles/app.css">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Roça">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="src/styles/app.css">
     <title>Fornecimentos</title>
 </head>
 
@@ -73,7 +76,7 @@ $index = $controller->index();
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("/App/sw.js")
+                navigator.serviceWorker.register("sw.js")
                     .catch((error) => console.error("Falha ao registrar o service worker:", error));
             });
         }
