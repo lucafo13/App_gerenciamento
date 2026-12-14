@@ -51,6 +51,9 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
 </head>
 
 <body class="min-h-screen bg-neutral-secondary-soft text-body antialiased">
+    <audio autoplay hidden>
+        <source src="src/assets/kidding.mp3" type="audio/mpeg">
+    </audio>
     <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <h1 class="text-3xl font-semibold tracking-tight text-heading">Fornecimentos</h1>
