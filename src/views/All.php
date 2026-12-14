@@ -14,8 +14,8 @@ $index = $controller->index();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1d4ed8">
-    <link rel="manifest" href="/App/manifest.webmanifest">
-    <link rel="stylesheet" href="/App/src/styles/app.css">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/src/styles/app.css">
     <title>Fornecimentos</title>
 </head>
 
@@ -69,7 +69,7 @@ $index = $controller->index();
             </div>
         <?php endif ?>
     </main>
-    <script src="/App/node_modules/flowbite/dist/flowbite.min.js"></script>
+    <script src="node_modules/flowbite/dist/flowbite.min.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {

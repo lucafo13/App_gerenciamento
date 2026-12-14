@@ -18,12 +18,7 @@ class Database
 
     public function __construct()
     {
-        $envPath = dirname(__DIR__, 2);
-
-        if (!is_file($envPath . '/.env')) {
-            $envPath = dirname($envPath);
-        }
-
+  $envPath = dirname(__DIR__, 2);
         $dotenv = Dotenv::createImmutable($envPath);
         $dotenv->load();
         $this->host = $_ENV["DB_HOST"];
