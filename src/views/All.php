@@ -6,9 +6,6 @@ use App\controller\itemController;
 
 $controller = new itemController();
 $index = $controller->index();
-if ($_SERVER["REQUEST_METHOD"] === "GET") {
-    $filter = $controller->findByDate();
-}
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $pageAfterDelete = filter_var($_GET["page"] ?? 1, FILTER_VALIDATE_INT);
     if ($pageAfterDelete === false || $pageAfterDelete < 1) {
