@@ -4,7 +4,7 @@ namespace App\controller;
 require __DIR__ . "/../../vendor/autoload.php";
 use PDO;
 use App\repository\itemRepository;
-
+use Error;
 use Throwable;
 
 class itemController
@@ -52,4 +52,34 @@ class itemController
             }
         }
     }
+    public function findByDate(){
+        try {
+            if($_SERVER["REQUEST_METHOD"] !== "GET"){
+                return [];
+            }
+            if($_SERVER["REQUEST_METHOD"] === "GET"){
+                if(isset( $_GET["data_f"]) && $_GET["data_f"] !== ""){
+                    $vendas = $this->repository->findByDate($_GET["data_f"]);
+                    return $vendas;
+                 } else {
+                    $vendas = $this->repository->All();
+                    return $vendas;
+                 }
+            }
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
+
+    public function Delete(){
+        if($_SERVER["REQUEST_METHOD"] !== "POST"){
+            return [];
+        }
+
+        if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id_del"])){
+            $id = (int) $_POST["id_del"];
+            $this->repository->DeleteById($id);
+        }
+    }
+
 }

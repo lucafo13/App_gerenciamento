@@ -55,6 +55,25 @@ class itemRepository{
             //throw $th;
         }
     }
+    public function findByDate(string $date): array{
+        try {
+            $stmt = $this->pdo->prepare("SELECT * FROM ".self::TABELA." WHERE data_venda = :data");
+            $stmt->execute(["data" => $date]);
+            $res = $stmt->fetchAll();
+            return $res;
+        } catch (\PDOException $th) {
+            throw $th;
+        }
+    }
+    public function DeleteById(int $id){
+        try {
+            $stmt = $this->pdo->prepare("DELETE FROM ".self::TABELA." WHERE id = :id");
+            $stmt->execute(["id" => $id]);
+            
+        } catch (\PDOException $th) {
+            throw $th;
+        }
+    }
     
 
 }

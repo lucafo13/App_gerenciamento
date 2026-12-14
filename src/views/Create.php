@@ -32,7 +32,7 @@
     <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
     <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
     <title>Cadastrar fornecimento</title>
-    <link rel="stylesheet" href="../styles/app.css">
+    <link rel="stylesheet" href="../styles/app.css?v=mobile-compact-2">
 </head>
 <body class="min-h-screen bg-neutral-secondary-soft text-body antialiased">
     <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
@@ -58,7 +58,7 @@
             </div>
             <div>
                 <label for="tipo" class="mb-2 block text-sm font-medium text-heading">Tipo</label>
-                <input type="number" id="tipo" name="tipo" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="ex: AAA" required>
+                <input type="text" id="tipo" name="tipo" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="ex: AAA" required>
             </div>
             <div>
                 <label for="data" class="mb-2 block text-sm font-medium text-heading">Data</label>

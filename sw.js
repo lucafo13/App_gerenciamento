@@ -1,4 +1,4 @@
-const CACHE_NAME = "roca-shell-v4";
+const CACHE_NAME = "roca-shell-v9";
 const APP_BASE = new URL("./", self.location.href);
 const OFFLINE_URL = new URL("offline.html", APP_BASE).href;
 const PRECACHE_URLS = [
@@ -6,7 +6,7 @@ const PRECACHE_URLS = [
     new URL("manifest.webmanifest", APP_BASE).href,
     new URL("src/assets/icons/icon-192.png", APP_BASE).href,
     new URL("src/assets/icons/icon-512.png", APP_BASE).href,
-    new URL("src/styles/app.css", APP_BASE).href,
+    new URL("src/styles/app.css?v=pagination-1", APP_BASE).href,
 ];
 
 self.addEventListener("install", (event) => {
