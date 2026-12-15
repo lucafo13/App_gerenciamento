@@ -42,30 +42,40 @@
                 Ver cadastros
             </a>
         </header>
-
-        <form class="grid grid-cols-1 gap-5 rounded-base border border-default bg-neutral-primary-soft p-5 shadow-sm sm:grid-cols-2 sm:p-8" method="POST" action="">
+        
+        <form class=" gap-5 rounded-base border border-default bg-neutral-primary-soft p-4 shadow-sm sm:grid-cols-2 sm:p-8" method="POST" action="">
             <div>
                 <label for="destino" class="mb-2 block text-sm font-medium text-heading">Destino</label>
                 <input type="text" id="destino" name="destino" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="Destino.." required>
             </div>
-            <div>
-                <label for="preco_por_caixa" class="mb-2 block text-sm font-medium text-heading">Preço por caixa</label>
-                <input type="number" id="preco_por_caixa" name="preco" min="0" step="0.01" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="R$" required>
-            </div>
-            <div>
-                <label for="qnt" class="mb-2 block text-sm font-medium text-heading">Quantidade</label>
-                <input type="number" id="qnt" name="qnt" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="Quantidade..." required>
-            </div>
-            <div>
-                <label for="tipo" class="mb-2 block text-sm font-medium text-heading">Tipo</label>
-                <input type="text" id="tipo" name="tipo" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="ex: AAA" required>
-            </div>
+            <br>
             <div>
                 <label for="data" class="mb-2 block text-sm font-medium text-heading">Data</label>
                 <input type="date" id="data" name="data" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading focus:border-blue-500 focus:ring-2 focus:ring-blue-200" required>
             </div>
+            <br>
+            <div>
+                <label for="produto" class="mb-2 block text-sm font-medium text-heading">Produto</label>
+                <input type="text" id="produto" name="produto" value="Jiló" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading focus:border-blue-500 focus:ring-2 focus:ring-blue-200" required>
+            </div>
+            <br>
+            <div>
+                <label for="tipo" class="mb-2 block text-sm font-medium text-heading">Tipo</label>
+                <input type="text" id="tipo" name="tipo" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="ex: AAA" required>
+            </div>
+            <br>
+            <div>
+                <label for="qnt" class="mb-2 block text-sm font-medium text-heading">Quantidade</label>
+                <input type="number" id="qnt" name="qnt" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="Quantidade..." required>
+            </div>
+            <br>
+            <div>
+                <label for="preco_por_caixa" class="mb-2 block text-sm font-medium text-heading">Preço por caixa</label>
+                <input type="number" id="preco_por_caixa" name="preco" min="0" step="0.01" class="block w-full rounded-lg border border-default-medium bg-neutral-primary-soft p-2.5 text-sm text-heading placeholder:text-body focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="R$" required>
+            </div>
+            <br>
             <div class="flex items-end sm:justify-end">
-                <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 sm:w-auto">
+                <button type="submit" class="inline-flex cursor-pointer w-full items-center justify-center rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 sm:w-auto">
                     Salvar
                 </button>
             </div>

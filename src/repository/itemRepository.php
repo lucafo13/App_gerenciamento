@@ -76,10 +76,10 @@ class itemRepository{
         }
     }
 
-    public function UpdateFinalPrice(int $id, float $finalPrice){
+    public function UpdateBoxPrice(int $id, float $ppc){
         try {
-            $stmt = $this->pdo->prepare("UPDATE ".self::TABELA." SET pf = :finalPrice WHERE id = :id");
-            $stmt->execute(["finalPrice" => $finalPrice, "id" => $id]);
+            $stmt = $this->pdo->prepare("UPDATE ".self::TABELA." SET ppc = :ppc WHERE id = :id");
+            $stmt->execute(["ppc" => $ppc, "id" => $id]);
             return $stmt->rowCount() > 0;
         } catch (\PDOException $th) {
             throw $th;

@@ -908,12 +908,6 @@
   .mx-auto {
     margin-inline: auto;
   }
-  .my-6 {
-    margin-block: calc(var(--spacing) * 6);
-  }
-  .ms-2 {
-    margin-inline-start: calc(var(--spacing) * 2);
-  }
   .ms-auto {
     margin-inline-start: auto;
   }
@@ -1594,6 +1588,12 @@
     margin-inline-start: calc(calc(var(--spacing) * 4) * var(--tw-space-x-reverse));
     margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-x-reverse)));
   }
+  :where(.divide-x > :not(:last-child)) {
+    --tw-divide-x-reverse: 0;
+    border-inline-style: var(--tw-border-style);
+    border-inline-start-width: calc(1px * var(--tw-divide-x-reverse));
+    border-inline-end-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
+  }
   :where(.divide-y > :not(:last-child)) {
     --tw-divide-y-reverse: 0;
     border-bottom-style: var(--tw-border-style);
@@ -1624,9 +1624,6 @@
   .overflow-y-auto {
     overflow-y: auto;
   }
-  .rounded {
-    border-radius: var(--radius);
-  }
   .rounded-base {
     border-radius: var(--radius-base);
   }
@@ -1635,9 +1632,6 @@
   }
   .rounded-lg {
     border-radius: var(--radius-lg);
-  }
-  .rounded-xs {
-    border-radius: var(--radius-xs);
   }
   .rounded-s-base {
     border-start-start-radius: var(--radius-base);
@@ -1758,9 +1752,6 @@
     .dark & {
       background-color: var(--color-neutral-secondary-medium);
     }
-  }
-  .bg-\[\#dc2626\] {
-    background-color: #dc2626;
   }
   .bg-blue-100 {
     background-color: var(--color-blue-100);
@@ -2206,34 +2197,10 @@
     color: var(--color-body);
   }
   @media (hover: hover) {
-    .hover\:scale-105:hover {
-      --tw-scale-x: 105%;
-      --tw-scale-y: 105%;
-      --tw-scale-z: 105%;
-      scale: var(--tw-scale-x) var(--tw-scale-y);
-    }
-    .hover\:scale-110:hover {
-      --tw-scale-x: 110%;
-      --tw-scale-y: 110%;
-      --tw-scale-z: 110%;
-      scale: var(--tw-scale-x) var(--tw-scale-y);
-    }
     .hover\:scale-115:hover {
       --tw-scale-x: 115%;
       --tw-scale-y: 115%;
       --tw-scale-z: 115%;
-      scale: var(--tw-scale-x) var(--tw-scale-y);
-    }
-    .hover\:scale-120:hover {
-      --tw-scale-x: 120%;
-      --tw-scale-y: 120%;
-      --tw-scale-z: 120%;
-      scale: var(--tw-scale-x) var(--tw-scale-y);
-    }
-    .hover\:scale-122:hover {
-      --tw-scale-x: 122%;
-      --tw-scale-y: 122%;
-      --tw-scale-z: 122%;
       scale: var(--tw-scale-x) var(--tw-scale-y);
     }
     .hover\:scale-125:hover {
@@ -2281,9 +2248,6 @@
     .hover\:text-heading:hover {
       color: var(--color-heading);
     }
-    .hover\:underline:hover {
-      text-decoration-line: underline;
-    }
   }
   .focus\:z-10:focus {
     z-index: 10;
@@ -2316,9 +2280,6 @@
   }
   .focus\:ring-brand-medium:focus {
     --tw-ring-color: var(--color-brand-medium);
-  }
-  .focus\:ring-brand-soft:focus {
-    --tw-ring-color: var(--color-brand-soft);
   }
   .focus\:ring-neutral-tertiary:focus {
     --tw-ring-color: var(--color-neutral-tertiary);
@@ -2361,6 +2322,15 @@
     }
     .sm\:justify-end {
       justify-content: flex-end;
+    }
+    :where(.sm\:divide-x > :not(:last-child)) {
+      --tw-divide-x-reverse: 0;
+      border-inline-style: var(--tw-border-style);
+      border-inline-start-width: calc(1px * var(--tw-divide-x-reverse));
+      border-inline-end-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
+    }
+    :where(.sm\:divide-default > :not(:last-child)) {
+      border-color: var(--color-default);
     }
     .sm\:p-8 {
       padding: calc(var(--spacing) * 8);
@@ -3092,7 +3062,7 @@
   inherits: false;
   initial-value: 0;
 }
-@property --tw-divide-y-reverse {
+@property --tw-divide-x-reverse {
   syntax: "*";
   inherits: false;
   initial-value: 0;
@@ -3101,6 +3071,11 @@
   syntax: "*";
   inherits: false;
   initial-value: solid;
+}
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
 }
 @property --tw-leading {
   syntax: "*";
@@ -3283,8 +3258,9 @@
       --tw-skew-y: initial;
       --tw-space-y-reverse: 0;
       --tw-space-x-reverse: 0;
-      --tw-divide-y-reverse: 0;
+      --tw-divide-x-reverse: 0;
       --tw-border-style: solid;
+      --tw-divide-y-reverse: 0;
       --tw-leading: initial;
       --tw-font-weight: initial;
       --tw-tracking: initial;

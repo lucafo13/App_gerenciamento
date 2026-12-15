@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($pageAfterDelete === false || $pageAfterDelete < 1) {
         $pageAfterDelete = 1;
     }
-    if (isset($_POST["id_upt"]) && isset($_POST["pf_upt"])) {
+    if (isset($_POST["id_upt"]) && isset($_POST["ppc_upt"])) {
         $controller->UpdatePFbyId();
     } elseif (isset($_POST["id_del"])) {
         $controller->Delete();
@@ -84,7 +84,7 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
             <div class="mobile-table-container overflow-x-auto rounded-base border border-default bg-neutral-primary-soft shadow-sm">
                 <table class="mobile-table w-full min-w-[42rem] text-left text-sm text-body">
                     <thead class="bg-neutral-secondary-soft text-xs uppercase tracking-wide text-heading">
-                        <tr>
+                        <tr >
                             <th scope="col" class="px-4 py-3.5 font-semibold sm:px-6">Destino</th>
                             <th scope="col" class="px-4 py-3.5 font-semibold sm:px-6">Data</th>
                             <th scope="col" class="px-4 py-3.5 font-semibold sm:px-6">Tipo</th>
@@ -98,7 +98,7 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
                     
                     <tbody class="divide-y divide-default">
                         <?php foreach ($pageItems as $forn): ?>
-                            <tr class="bg-neutral-primary transition-colors hover:bg-neutral-secondary-soft">
+                            <tr class="bg-neutral-primary sm:divide-x sm:divide-default transition-colors hover:bg-neutral-secondary-soft">
                                 <th scope="row" class="whitespace-nowrap px-4 py-4 font-medium text-heading sm:px-6">
                                     <?= htmlspecialchars($forn['destino']) ?>
                                 </th>
@@ -116,7 +116,7 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
                                 <td data-label="Ação" class="items-center flex whitespace-nowrap px-4 py-4 text-center sm:px-6">
                                     <button type="button"
                                         data-update-id="<?= (int) $forn["id"] ?>"
-                                        data-update-price="<?= htmlspecialchars(number_format((float) $forn["pf"], 2, '.', ''), ENT_QUOTES, 'UTF-8') ?>"
+                                        data-update-price="<?= htmlspecialchars(number_format((float) $forn["ppc"], 2, '.', ''), ENT_QUOTES, 'UTF-8') ?>"
                                         data-modal-target="pf-modal"
                                         data-modal-toggle="pf-modal"
                                         class="inline-flex cursor-pointer items-center justify-center p-2 text-heading transition-transform duration-200 hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
@@ -280,7 +280,7 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
                     <div class="mb-4">
                         <label for="update-final-price" class="block mb-2.5 text-lg font-medium text-heading">Insira o novo preço</label>
                         <input type="hidden" id="update-record-id" name="id_upt" value="">
-                        <input type="number" id="update-final-price" name="pf_upt" min="0" step="0.01" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required />
+                        <input type="number" id="update-final-price" name="ppc_upt" min="0" step="0.01" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required />
                     </div>
                     <br>
                     <div class="flex items-center gap-2">

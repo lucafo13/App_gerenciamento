@@ -85,16 +85,16 @@ class itemController
         if($_SERVER["REQUEST_METHOD"] !== "POST"){
             return [];
         }
-        if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id_upt"]) && isset($_POST["pf_upt"])){
+        if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id_upt"]) && isset($_POST["ppc_upt"])){
             $id = (int) $_POST["id_upt"];
-            $pfRaw = str_replace(',', '.', trim((string) $_POST["pf_upt"]));
-            $pf = is_numeric($pfRaw) ? (float) $pfRaw : null;
+            $ppcRaw = str_replace(',', '.', trim((string) $_POST["ppc_upt"]));
+            $ppc = is_numeric($ppcRaw) ? (float) $ppcRaw : null;
 
-            if ($id < 1 || $pf === null || $pf < 0) {
+            if ($id < 1 || $ppc === null || $ppc < 0) {
                 return false;
             }
 
-            return $this->repository->UpdateFinalPrice($id, $pf);
+            return $this->repository->UpdateBoxPrice($id, $ppc);
         }
     }
 
