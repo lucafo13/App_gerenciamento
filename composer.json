@@ -12,6 +12,7 @@
         }
     ],
     "require": {
-        "vlucas/phpdotenv": "*"
+        "vlucas/phpdotenv": "*",
+        "dompdf/dompdf": "^3.1"
     }
 }

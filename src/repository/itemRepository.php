@@ -85,6 +85,17 @@ class itemRepository{
             throw $th;
         }
     }
+    public function SumPerDate(string $date){
+        try {
+            //code...
+            $stmt = $this->pdo->prepare("SELECT SUM(pf) FROM ".self::TABELA. " WHERE data_venda = :data");
+            $stmt->execute(["data" => $date]);
+            $res = $stmt->fetch();
+            return $res;
+        } catch (\Throwable $th) {
+            throw $th;
+        }
+    }
     
 
 }

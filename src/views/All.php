@@ -3,13 +3,22 @@
 namespace App\views;
 
 use App\controller\itemController;
+use FontLib\Header;
 
 $controller = new itemController();
+if(!isset( $_SESSION["data_pdf"])){
+    $_SESSION["data_pdf"] = "";
+}
 
 if ($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["data_f"]) && !empty($_GET["data_f"])) {
     $index = $controller->findByDate();
 } else {
     $index = $controller->index();
+}
+if($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["data_pdf"]) && !empty($_GET["data_pdf"])){
+    $_SESSION["data_pdf"] = $_GET["data_pdf"];
+    Header("Location: src/views/PDF/Preview.php");
+    exit;
 }
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $pageAfterDelete = filter_var($_GET["page"] ?? 1, FILTER_VALIDATE_INT);
@@ -65,7 +74,7 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
         <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <h1 class="text-3xl font-semibold tracking-tight text-heading">Fornecimentos</h1>
             <div class="flex gap-2 items-center">
-                <button type="button" style="background-color: #B91C1C;" class="hover:scale-115 cursor-pointer duration-250 transition-transform  rounded-lg bg-red-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-500 focus:outline-none focus:ring-4 focus:ring-red-300">
+                <button data-modal-target="pdf-modal" data-modal-toggle="pdf-modal" type="button" style="background-color: #B91C1C;" class="hover:scale-115 cursor-pointer duration-250 transition-transform  rounded-lg bg-red-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-500 focus:outline-none focus:ring-4 focus:ring-red-300">
                     <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
   <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 17v-5h1.5a1.5 1.5 0 1 1 0 3H5m12 2v-5h2m-2 3h2M5 10V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1v6M5 19v1a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1M10 3v4a1 1 0 0 1-1 1H5m6 4v5h1.375A1.627 1.627 0 0 0 14 15.375v-1.75A1.627 1.627 0 0 0 12.375 12H11Z"/>
 </svg>
@@ -100,7 +109,7 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
                             <th scope="col" class="px-4 py-3.5 font-semibold sm:px-6">Ação</th>
                         </tr>
                     </thead>
-
+            
                     
                     <tbody class="divide-y divide-default">
                         <?php foreach ($pageItems as $forn): ?>
@@ -265,6 +274,50 @@ $deletePageUrl = $_SERVER["PHP_SELF"] . "?" . http_build_query(array_merge($_GET
             </div>
         </div>
     </div>
+
+
+
+
+
+
+
+
+<!-- modal pdf -->
+    <div id="pdf-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+        <div class="relative p-4 w-full max-w-md max-h-full">
+            <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+                <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                    <h3 class="text-lg font-medium text-heading">
+                        Filtre por data para PDF.
+                    </h3>
+                    <button type="button" class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center" data-modal-hide="pdf-modal">
+                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6" />
+                        </svg>
+                        <span class="sr-only">Close modal</span>
+                    </button>
+                </div>
+                <br>
+                <form action="#" method="get" class="pt-4 md:pt-6">
+                    <div class="mb-4">
+                        <label for="email" class="block mb-2.5 text-lg font-medium text-heading">Insira a data </label>
+
+                        <input type="date" id="data_pdf" name="data_pdf" value="<?= $_SESSION["data_pdf"] ??'' ?>" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required />
+                    </div>
+                    <br>
+                    <div class="flex items-center gap-2">
+
+                        <button type="submit" class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none w-full mb-3 cursor-pointer">Ver pdf.</button>
+                        <a href="<?= htmlspecialchars($_SERVER["PHP_SELF"]) ?>" class="text-center text-white bg-red-600 box-border border border-transparent  focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none w-full mb-3 cursor-pointer">Fechar</a>
+                    </div>
+                    <br>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
 
     <!-- Modal do preço final -->
     <div id="pf-modal" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
