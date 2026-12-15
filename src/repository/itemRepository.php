@@ -16,7 +16,7 @@ class itemRepository{
     
     public function All(){
         try {
-            $stmt = $this->pdo->prepare("SELECT * FROM ".self::TABELA);
+            $stmt = $this->pdo->prepare("SELECT * FROM ".self::TABELA." ORDER BY data_venda ASC");
             $stmt->execute();
             $res = $stmt->fetchAll();
 
@@ -47,7 +47,7 @@ class itemRepository{
     public function findById(int $id){
         try 
         {
-            $stmt = $this->pdo->prepare("SELECT * FROM ".self::TABELA." WHERE id = :id");
+            $stmt = $this->pdo->prepare("SELECT * FROM ".self::TABELA." WHERE id = :id order by data_venda asc");
             $stmt->execute(['id' => $id]);
             $res = $stmt->fetchAll();
             return $res;

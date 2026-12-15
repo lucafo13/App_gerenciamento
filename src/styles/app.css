@@ -1801,8 +1801,14 @@
   .bg-neutral-tertiary-medium {
     background-color: var(--color-neutral-tertiary-medium);
   }
+  .bg-red-500 {
+    background-color: var(--color-red-500);
+  }
   .bg-red-600 {
     background-color: var(--color-red-600);
+  }
+  .bg-red-800 {
+    background-color: var(--color-red-800);
   }
   .bg-transparent {
     background-color: transparent;
@@ -2232,6 +2238,9 @@
     }
     .hover\:bg-neutral-tertiary-medium:hover {
       background-color: var(--color-neutral-tertiary-medium);
+    }
+    .hover\:bg-red-500:hover {
+      background-color: var(--color-red-500);
     }
     .hover\:bg-red-800:hover {
       background-color: var(--color-red-800);
